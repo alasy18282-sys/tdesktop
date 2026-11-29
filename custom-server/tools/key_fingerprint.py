@@ -78,11 +78,12 @@ def modulus_and_exponent(pem):
 
 
 def tl_bytes(payload):
-    return (
-        struct.pack("<i", len(payload))
-        + payload
-        + b"\x00" * ((-len(payload)) % 4)
-    )
+    length = len(payload)
+    if length < 254:
+        raw = bytes([length]) + payload
+    else:
+        raw = bytes([254]) + length.to_bytes(3, "little") + payload
+    return raw + b"\x00" * ((-len(raw)) % 4)
 
 
 def fingerprint(n, e):

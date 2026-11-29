@@ -8,7 +8,7 @@
 
 | Файл | Изменение |
 |---|---|
-| `Telegram/SourceFiles/mtproto/mtproto_dc_options.cpp` | `kBuiltInDcs` — все DC (1–5) указывают на адрес своего сервера (по умолчанию `177.202.67.63:20443`, задаётся при сборке). IPv6-эндпоинты Telegram удалены. `kPublicRSAKeys` и `kTestPublicRSAKeys` — публичный ключ сервера (fingerprint `0x1a47636d1496dcc5`). Добавлен флаг `kLockDcOptions`. |
+| `Telegram/SourceFiles/mtproto/mtproto_dc_options.cpp` | `kBuiltInDcs` — все DC (1–5) указывают на адрес своего сервера (по умолчанию `177.202.67.63:20443`, задаётся при сборке). IPv6-эндпоинты Telegram удалены. `kPublicRSAKeys` и `kTestPublicRSAKeys` — публичный ключ сервера (fingerprint `0x3505a1d5c62c90f6`). Добавлен флаг `kLockDcOptions`. |
 | `Telegram/cmake/telegram_options.cmake`, `Telegram/cmake/custom_dc_config.h.in` | Адрес сервера как параметр сборки: `TDESKTOP_CUSTOM_DC_IP`, `TDESKTOP_CUSTOM_DC_PORT`, `TDESKTOP_CUSTOM_DC_LOCK` → сгенерированный `out/custom_dc_config.h`. |
 | `Telegram/SourceFiles/core/version.h` | `AppName` → `PlumeGram Desktop` (своя папка данных `%APPDATA%\PlumeGram Desktop`, не конфликтует с установленным Telegram), `AppId` → свой GUID (свой single-instance и группа на панели задач). |
 | `.github/workflows/custom-windows.yml` | Сборка Release x64 в GitHub Actions с выгрузкой `Telegram.exe`. |
@@ -19,14 +19,14 @@
 ## Ключи сервера (проверено 02.11.2026)
 
 ```
-server_rsa.key                     -> 2048 bit, e=65537, fp=0x1a47636d1496dcc5
+server_rsa.key                     -> 2048 bit, e=65537, fp=0x3505a1d5c62c90f6
 server_rsa_public_pkcs1.pem        -> совпадает с приватным ключом
 server_rsa_public_spki.pem         -> тот же ключ в формате SPKI
 ```
 
 Важно: `E:\keys\last_export.txt` **устарел**. Он описывает ключ от 23.10.2026
 (`server_rsa.key.old_20261023_201459`, fp `0x04b0dd4239debe16`), а не текущий.
-В клиент вшит актуальный ключ `0x1a47636d1496dcc5`.
+В клиент вшит актуальный ключ `0x3505a1d5c62c90f6`.
 
 Отпечаток считается как в tdesktop: `sha1(tl_bytes(n) || tl_bytes(e))[12:20]`, little endian.
 Пересчитать после ротации ключа:
@@ -212,7 +212,7 @@ configure.bat x64 -D TDESKTOP_CUSTOM_DC_IP=1.2.3.4 -D TDESKTOP_CUSTOM_DC_PORT=20
 если нет; итоговый адрес печатается в summary запуска.
 
 Ключ (`kPublicRSAKeys` / `kTestPublicRSAKeys`) по-прежнему живёт в
-`mtproto_dc_options.cpp` — fingerprint `0x1a47636d1496dcc5`, меняется только
+`mtproto_dc_options.cpp` — fingerprint `0x3505a1d5c62c90f6`, меняется только
 пересборкой.
 
 Без пересборки можно поменять только адреса — файлом `.tdesktop-endpoints` рядом с exe

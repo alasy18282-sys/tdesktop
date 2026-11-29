@@ -84,7 +84,7 @@ const BuiltInDc kBuiltInDcsTest[] = {
 };
 
 // Public RSA key of the custom server (E:\keys\server_rsa_public_pkcs1.pem).
-// Fingerprint as computed by Telegram Desktop: 0x1a47636d1496dcc5.
+// Fingerprint as computed by Telegram Desktop: 0x3505a1d5c62c90f6.
 // Re-run tools/key_fingerprint.py after any key rotation on the server and
 // update both blocks below, otherwise the resPQ handshake is rejected.
 const char *kTestPublicRSAKeys[] = { "\
