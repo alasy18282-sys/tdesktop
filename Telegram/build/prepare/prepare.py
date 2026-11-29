@@ -1770,7 +1770,22 @@ win:
         copy /Y "qtbase\\bin\\qtpaths.exe" "%LIBS_DIR%\\Qt-%QT%\\bin\\qtpaths.exe"
         if errorlevel 1 exit /b 1
     )
+    set QT_ANDROIDDEPLOYQT_PLACEHOLDER=0
+    if "%QT%"=="6.12.0" (
+        if not exist "qtbase\bin\androiddeployqt.exe" (
+            if not exist "%LIBS_DIR%\Qt-%QT%\bin\androiddeployqt.exe" (
+                type nul > "%LIBS_DIR%\Qt-%QT%\bin\androiddeployqt.exe"
+            )
+            set QT_ANDROIDDEPLOYQT_PLACEHOLDER=1
+        )
+    )
     cmake --install . --config Release
+    set QT_INSTALL_EXIT=%ERRORLEVEL%
+    if "%QT_ANDROIDDEPLOYQT_PLACEHOLDER%"=="1" (
+        if exist "%LIBS_DIR%\Qt-%QT%\bin\androiddeployqt.exe" del /Q "%LIBS_DIR%\Qt-%QT%\bin\androiddeployqt.exe"
+        if exist "%LIBS_DIR%\Qt-%QT%\bin\androiddeployqt6.exe" del /Q "%LIBS_DIR%\Qt-%QT%\bin\androiddeployqt6.exe"
+    )
+    if not "%QT_INSTALL_EXIT%"=="0" exit /b %QT_INSTALL_EXIT%
 """)
 
 stage('tg_owt', """
