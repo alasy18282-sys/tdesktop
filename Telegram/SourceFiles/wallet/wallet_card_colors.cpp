@@ -84,12 +84,11 @@ std::vector<QString> CardColorCollections(not_null<Main::Session*> session) {
 bool CardColorAllowed(
 		const CollectibleRecord &record,
 		const std::vector<QString> &collections) {
-	const auto unique = record.gift ? record.gift->unique.get() : nullptr;
-	if (!unique) {
-		return false;
-	}
+	// Any NFT gift already present in the wallet can be used. The server
+	// validates wallet ownership when the background is saved; an empty
+	// cached unique payload must not hide the action from the user.
 	static_cast<void>(collections);
-	return true;
+	return bool(record.gift);
 }
 
 CardColorToast::CardColorToast(std::shared_ptr<Main::SessionShow> show)
