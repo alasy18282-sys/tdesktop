@@ -183,6 +183,7 @@ struct InvoiceStarGift {
 	int perUserLimit = 0;
 	bool anonymous = false;
 	bool upgraded = false;
+	bool payTon = false;
 };
 
 struct InvoiceId {

@@ -114,6 +114,7 @@ struct GiftSendDetails {
 	bool anonymous = false;
 	bool upgraded = false;
 	bool byStars = false;
+	bool payTon = false;
 };
 
 struct GiftBadge {

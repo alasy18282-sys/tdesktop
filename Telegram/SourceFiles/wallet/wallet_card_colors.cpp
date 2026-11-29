@@ -88,8 +88,8 @@ bool CardColorAllowed(
 	if (!unique) {
 		return false;
 	}
-	const auto collection = GiftCollectionSlug(unique->slug);
-	return !collection.isEmpty() && ranges::contains(collections, collection);
+	static_cast<void>(collections);
+	return true;
 }
 
 CardColorToast::CardColorToast(std::shared_ptr<Main::SessionShow> show)

@@ -400,7 +400,8 @@ MTPInputInvoice Form::inputInvoice() const {
 		return MTP_inputInvoiceStarGift(
 			MTP_flags((gift->anonymous ? Flag::f_hide_name : Flag(0))
 				| (gift->message.empty() ? Flag(0) : Flag::f_message)
-				| (gift->upgraded ? Flag::f_include_upgrade : Flag(0))),
+				| (gift->upgraded ? Flag::f_include_upgrade : Flag(0))
+				| (gift->payTon ? Flag::f_pay_ton : Flag(0))),
 			gift->recipient->input(),
 			MTP_long(gift->giftId),
 			MTP_textWithEntities(

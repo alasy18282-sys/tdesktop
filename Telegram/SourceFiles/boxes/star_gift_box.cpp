@@ -1249,6 +1249,7 @@ void SendGift(
 			.perUserLimit = gift.info.perUserTotal,
 			.anonymous = details.anonymous,
 			.upgraded = details.upgraded,
+			.payTon = details.payTon,
 		}, done, processNonPanelPaymentFormFactory);
 	});
 }
@@ -5146,6 +5147,10 @@ void SendGiftBox(
 		}, [&](const GiftTypeStars &data) {
 			const auto amount = std::abs(data.info.stars)
 				+ (details.upgraded ? data.info.starsToUpgrade : 0);
+			if (details.payTon) {
+				return TextWithEntities{ QStringLiteral("%1 GRAM")
+					.arg(QString::number(amount / 100.0, 'f', 2)) };
+			}
 			return CreditsEmojiSmall().append(
 				Lang::FormatCountDecimal(amount));
 		});
@@ -5226,6 +5231,18 @@ void SendGiftBox(
 		) | rpl::on_next([=](bool toggled) {
 			auto now = state->details.current();
 			now.anonymous = toggled;
+			state->details = std::move(now);
+		}, container->lifetime());
+		AddSkip(container);
+		container->add(
+			object_ptr<SettingsButton>(
+				container,
+				QStringLiteral("Pay with GRAM"),
+				st::settingsButtonNoIcon)
+		)->toggleOn(rpl::single(false))->toggledValue(
+		) | rpl::on_next([=](bool toggled) {
+			auto now = state->details.current();
+			now.payTon = toggled;
 			state->details = std::move(now);
 		}, container->lifetime());
 		AddSkip(container);

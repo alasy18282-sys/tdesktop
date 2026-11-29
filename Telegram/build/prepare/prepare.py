@@ -1761,6 +1761,15 @@ win:
         -D LCMS2_LIBRARIES="%LCMS2_DIR%\\out\\Release\\src\\liblcms2.a"
 
     cmake --build . --config Release
+    if "%QT%"=="6.12.0" (
+        if not exist "qtbase\\bin\\qtpaths.exe" (
+            echo ERROR: Qt qtpaths build output is missing.
+            exit /b 1
+        )
+        if not exist "%LIBS_DIR%\\Qt-%QT%\\bin" mkdir "%LIBS_DIR%\\Qt-%QT%\\bin"
+        copy /Y "qtbase\\bin\\qtpaths.exe" "%LIBS_DIR%\\Qt-%QT%\\bin\\qtpaths.exe"
+        if errorlevel 1 exit /b 1
+    )
     cmake --install . --config Release
 """)
 
