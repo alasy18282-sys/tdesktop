@@ -1772,9 +1772,9 @@ win:
     )
     set QT_ANDROIDDEPLOYQT_PLACEHOLDER=0
     if "%QT%"=="6.12.0" (
-        if not exist "qtbase\\bin\\androiddeployqt.exe" (
-            if not exist "%LIBS_DIR%\\Qt-%QT%\\bin\\androiddeployqt.exe" (
-                type nul > "%LIBS_DIR%\\Qt-%QT%\\bin\\androiddeployqt.exe"
+        if not exist "qtbase\\bin\\androiddeployqt6.exe" (
+            if not exist "%LIBS_DIR%\\Qt-%QT%\\bin\\androiddeployqt6.exe" (
+                type nul > "%LIBS_DIR%\\Qt-%QT%\\bin\\androiddeployqt6.exe"
             )
             set QT_ANDROIDDEPLOYQT_PLACEHOLDER=1
         )
