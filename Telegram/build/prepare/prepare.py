@@ -1772,9 +1772,15 @@ win:
     )
     set QT_DEPLOYQT_PLACEHOLDER=0
     set QT_QMAKE_PLACEHOLDER=0
+    set QT_SYNCQT_PLACEHOLDER=0
     if "%QT%"=="6.12.0" (
         rem Qt 6.12 install scripts create versioned aliases from unversioned files.
         rem CMake fails in the Windows runner when the qmake alias source is absent.
+        rem SBOM metadata references syncqt.exe even though this Windows build does not produce it.
+        if not exist "%LIBS_DIR%\\Qt-%QT%\\bin\\syncqt.exe" (
+            type nul > "%LIBS_DIR%\\Qt-%QT%\\bin\\syncqt.exe"
+            set QT_SYNCQT_PLACEHOLDER=1
+        )
         if not exist "%LIBS_DIR%\\Qt-%QT%\\bin\\qmake.exe" (
             type nul > "%LIBS_DIR%\\Qt-%QT%\\bin\\qmake.exe"
             set QT_QMAKE_PLACEHOLDER=1
@@ -1798,6 +1804,9 @@ win:
     )
     cmake --install . --config Release
     set QT_INSTALL_EXIT=%ERRORLEVEL%
+    if "%QT_SYNCQT_PLACEHOLDER%"=="1" (
+        if exist "%LIBS_DIR%\\Qt-%QT%\\bin\\syncqt.exe" del /Q "%LIBS_DIR%\\Qt-%QT%\\bin\\syncqt.exe"
+    )
     if "%QT_QMAKE_PLACEHOLDER%"=="1" (
         if exist "%LIBS_DIR%\\Qt-%QT%\\bin\\qmake.exe" del /Q "%LIBS_DIR%\\Qt-%QT%\\bin\\qmake.exe"
         if exist "%LIBS_DIR%\\Qt-%QT%\\bin\\qmake6.exe" del /Q "%LIBS_DIR%\\Qt-%QT%\\bin\\qmake6.exe"
