@@ -1784,6 +1784,10 @@ win:
             type nul > "%LIBS_DIR%\\Qt-%QT%\\bin\\windeployqt.exe"
             set QT_DEPLOYQT_PLACEHOLDER=1
         )
+        if not exist "%LIBS_DIR%\\Qt-%QT%\\bin\\harmonydeployqt.exe" (
+            type nul > "%LIBS_DIR%\\Qt-%QT%\\bin\\harmonydeployqt.exe"
+            set QT_DEPLOYQT_PLACEHOLDER=1
+        )
     )
     cmake --install . --config Release
     set QT_INSTALL_EXIT=%ERRORLEVEL%
@@ -1794,6 +1798,8 @@ win:
         if exist "%LIBS_DIR%\\Qt-%QT%\\bin\\wasmdeployqt6.exe" del /Q "%LIBS_DIR%\\Qt-%QT%\\bin\\wasmdeployqt6.exe"
         if exist "%LIBS_DIR%\\Qt-%QT%\\bin\\windeployqt.exe" del /Q "%LIBS_DIR%\\Qt-%QT%\\bin\\windeployqt.exe"
         if exist "%LIBS_DIR%\\Qt-%QT%\\bin\\windeployqt6.exe" del /Q "%LIBS_DIR%\\Qt-%QT%\\bin\\windeployqt6.exe"
+        if exist "%LIBS_DIR%\\Qt-%QT%\\bin\\harmonydeployqt.exe" del /Q "%LIBS_DIR%\\Qt-%QT%\\bin\\harmonydeployqt.exe"
+        if exist "%LIBS_DIR%\\Qt-%QT%\\bin\\harmonydeployqt6.exe" del /Q "%LIBS_DIR%\\Qt-%QT%\\bin\\harmonydeployqt6.exe"
     )
     if not "%QT_INSTALL_EXIT%"=="0" exit /b %QT_INSTALL_EXIT%
 """)
