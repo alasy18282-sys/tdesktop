@@ -463,11 +463,7 @@ void InlineList::paint(
 	const auto stm = context.messageStyle();
 	const auto padding = st::reactionInlinePadding;
 	const auto size = st::reactionInlineSize;
-	// reactionInlineImage is the larger source/effect size. The inline chip is
-	// only reactionInlineSize high, so drawing at reactionInlineImage makes
-	// its emoji overflow the bubble and look much larger than normal reactions.
-	const auto iconSize = st::reactionInlineSize;
-	const auto skip = (size - iconSize) / 2;
+	const auto skip = (size - st::reactionInlineImage) / 2;
 	const auto tags = areTags();
 	const auto inbubble = (_data.flags & Data::Flag::InBubble);
 	const auto flipped = (_data.flags & Data::Flag::Flipped);
@@ -573,7 +569,7 @@ void InlineList::paint(
 		}
 		const auto image = QRect(
 			inner.topLeft() + QPoint(skip, skip),
-			QSize(iconSize, iconSize));
+			QSize(st::reactionInlineImage, st::reactionInlineImage));
 		if (!skipImage) {
 			if (const auto custom = button.custom.get()) {
 				paintCustomFrame(
@@ -583,7 +579,7 @@ void InlineList::paint(
 					context,
 					textFg.color());
 			} else if (!button.image.isNull()) {
-				p.drawImage(image, button.image);
+				p.drawImage(image.topLeft(), button.image);
 			}
 		}
 		if (animating) {
@@ -855,7 +851,7 @@ void InlineList::paintCustomFrame(
 		const QColor &textColor) const {
 	if (_customCache.isNull()) {
 		using namespace Ui::Text;
-		const auto size = st::reactionInlineSize;
+		const auto size = st::emojiSize;
 		const auto factor = style::DevicePixelRatio();
 		const auto adjusted = AdjustCustomEmojiSize(size);
 		_customCache = QImage(
