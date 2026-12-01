@@ -5433,9 +5433,23 @@ std::shared_ptr<Data::GiftUpgradeResult> FindUniqueGift(
 				const auto to = data.vpeer()
 					? peerFromMTP(*data.vpeer())
 					: PeerId();
-				const auto service = data.vfrom_id()
-					&& session->data().peer(
-						peerFromMTP(*data.vfrom_id()))->isServiceUser();
+				// Craft results belong to the user peer in this action. Some
+				// imported unique-gift payloads omit owner_id; the result view
+				// later resolves that id as a Peer and asserts on an empty one.
+				const auto ownerId = gift->unique->ownerId;
+				const auto ownerIsPeer = peerIsUser(ownerId)
+					|| peerIsChat(ownerId)
+					|| peerIsChannel(ownerId);
+				if (data.is_craft() && !ownerIsPeer && to) {
+					gift->unique->ownerId = to;
+				}
+				const auto from = data.vfrom_id()
+					? peerFromMTP(*data.vfrom_id())
+					: PeerId();
+				// Service authors are recognized by their user id, so classify
+				// them without creating a temporary PeerData during gift parsing.
+				const auto service = peerIsUser(from)
+					&& !(peerToUser(from).bare % 1000);
 				const auto channel = (service && peerIsChannel(to))
 					? session->data().channel(peerToChannel(to)).get()
 					: nullptr;
